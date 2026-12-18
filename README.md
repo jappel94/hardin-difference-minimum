@@ -1,6 +1,6 @@
 # A proof of Hardin’s difference–minimum array formula
 
-**Research note · 18 December 2026 · Draft for independent review**
+**Jett Appel · Research note · 18 December 2026 · Draft for independent review**
 
 [OEIS A250853](https://oeis.org/A250853) records an empirical formula for arrays with entries from 0 to 3. This note proves that formula for every height and width in the table. The main step works for every alphabet size. It shows why the degree in the width is exactly twice the largest allowed entry.
 
@@ -19,6 +19,8 @@ bash check.sh
 The Lean 4.19.0 proof starts with digit enumeration in Arrays.lean. Base.lean gives the polynomial definitions. Height.lean and Width2.lean establish the two counting identities. Id2.lean checks their algebraic combination. Fin2.lean proves `Hardin.hardin` for all $n\ge1$ and $k\ge0$ over four symbols. Audit.lean checks the coefficients in Horner form and Recurrence.lean proves the seventh-difference relation. The proof uses only the three standard axioms in axioms.txt. The arbitrary alphabet theorem and generating functions are argued in the draft.
 
 For a quick check without Lean, run `python3 audit.py`. It counts by complete columns directly from both inequalities on the same 28 cases as Section 5.
+
+Run `python3 column_check.py` to verify both fixed-height generating functions directly. This separate check uses all legal transitions between complete columns and omits repeated columns until the final binomial expansion. See Section 5 of the paper for the proof.
 
 ## 1. Statement
 
