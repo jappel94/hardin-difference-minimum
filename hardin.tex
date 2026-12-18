@@ -8,13 +8,16 @@
 \newcommand{\seq}[1]{\href{https://oeis.org/A#1}{A#1}}
 \setlength{\parindent}{1.2em}
 \pagestyle{plain}
+\hypersetup{pdfauthor={Jett Appel},pdftitle={Counting Hardin's difference-minimum arrays}}
 \begin{document}
 \noindent{\small\color{ink}\textsc{Enumerative combinatorics}\hfill Draft for review $\cdot$ 18 December 2026}\par
 \vspace{9pt}\hrule\vspace{14pt}
 \noindent{\LARGE\bfseries Counting Hardin's difference--minimum arrays}\par
 \vspace{7pt}
 \noindent{\large Sharp width degree and a proof of the formula for \seq{250853}}\par
-\vspace{16pt}
+\vspace{9pt}
+\noindent{\large\color{ink} Jett Appel}\par
+\vspace{12pt}
 \noindent\textbf{Abstract.}
 Hardin recorded an empirical formula for rectangular arrays with two local monotonicity constraints. For entries in $\{0,\ldots,m\}$, we show that the count is a polynomial of degree exactly $2m$ in the number of column boundaries. In the height parameter it is a linear combination of powers with bases $1,\ldots,m+1$. The main step is a bound on the number of changes in the first two rows that depends on the rise of the second row. For $m=3$ the result reduces Hardin's entire identity to 28 integer comparisons. Two conjectured generating functions of Barker follow.
 \section{The counting problem}
@@ -111,7 +114,12 @@ The finite certificate uses Python 3.9 or later and no third-party libraries. Ru
 
 \paragraph{Formal check.} In Lean 4.19.0 with Mathlib v4.19.0, \texttt{Hardin.hardin} proves the four-symbol formula for all $n\ge1$ and $k\ge0$. The count recursively enumerates digits and tests both inequalities. The proof establishes the transfer from this enumeration, then verifies polynomial identities directly. A separate theorem, \texttt{Hardin.seventh}, gives the width recurrence. Both use only propositional extensionality, classical choice and quotient soundness. The arbitrary-alphabet argument remains a paper proof.
 
-\paragraph{Disclosure.} This draft, its argument and its verification code were produced with OpenAI Codex. It has not undergone independent peer review. The references give prior work known at drafting time. No claim of priority is implied.
+\paragraph{A second check by complete columns.}
+For a column $c=(c_0,\ldots,c_n)$ put $h(c)=c_n+\min(c_1-c_0,0)$. Both terms are nondecreasing along an array. If $c_n$ stays fixed at a boundary, all increments below the top are zero. A change then requires a strict drop in $c_0$. The old $c_0$ must exceed $c_1$, since otherwise the minimum would drop. Thus $h$ strictly increases at every change. Its total increase is at most $u+m$ for bottom rise $u$, proving the degree bound directly by compressing whole columns.
+
+For $m=3$, let $L_r$ count paths of $r$ changes between complete columns, excluding self-loops. The count at width $k+1$ is $\sum_{r=0}^6 L_r\binom{k}{r}$. The program \texttt{column\_check.py} constructs all legal edges from the two inequalities for $n=6,7$. It finds $L_6=142560,635480$, respectively, and no seven-change paths. Summing the binomial terms and removing $k=0$ reproduces both numerators in Section~4 without the row transfer.
+
+\paragraph{Disclosure.} Jett Appel directed the project. OpenAI Codex generated the mathematical arguments, Lean proofs, verification scripts and manuscript draft. It has not undergone independent peer review. The references give prior work known at drafting time. No claim of priority is implied.
 \begin{thebibliography}{9}\small
 \bibitem{hardin} R. H. Hardin, \seq{250853}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2014.
 \bibitem{barker} C. Barker, generating functions and recurrence conjectures, \seq{250858} and \seq{250859}, OEIS, 22 November 2018.
