@@ -27,4 +27,8 @@ The full-column argument in Section 5 gives a second proof of the degree bound. 
 
 Earlier fixed-height proofs by [Salofe](https://github.com/lefttosolve2/open-math-agents/pull/42515) and [marcusbuffett](https://github.com/lefttosolve2/open-math-agents/pull/44903) must be distinguished from the [statement review for A250858](https://github.com/lefttosolve2/open-math-agents/issues/236501) and [that for A250859](https://github.com/lefttosolve2/open-math-agents/issues/200474). Proofs for the recurrence-defined object and the public transfer argument are prior work. The present formalization starts with raw digits. No priority claim follows from these searches.
 
+## Earlier answers in the review threads
+
+[ckpxgfnksd-max (9 December)](https://github.com/lefttosolve2/open-math-agents/issues/236501#issuecomment-7547555735) gave the full-column rank argument, sharp degree for arbitrary alphabets and seven-row counts. [Cameron-Lyons (15 December)](https://github.com/lefttosolve2/open-math-agents/issues/200474#issuecomment-7732496400) reported a Lean equivalence with the original eight-row count and gave the eight-row path counts. The two fixed-height calculations here reproduce those results. The all-heights Lean proof is presented for review without a claim of priority.
+
 Before submission, have a reader compare the nested enumeration against the array definition and search for earlier proofs of the general minimum family. Confirm authorship, AI disclosure and the target venue's requirements.

@@ -4,6 +4,8 @@
 
 [OEIS A250853](https://oeis.org/A250853) records an empirical formula for arrays with entries from 0 to 3. This note proves that formula for every height and width in the table. The main step works for every alphabet size. It shows why the degree in the width is exactly twice the largest allowed entry.
 
+[ckpxgfnksd-max (9 December)](https://github.com/lefttosolve2/open-math-agents/issues/236501#issuecomment-7547555735) gave the full-column rank argument, sharp degree for arbitrary alphabets and seven-row counts. [Cameron-Lyons (15 December)](https://github.com/lefttosolve2/open-math-agents/issues/200474#issuecomment-7732496400) reported a Lean equivalence with the original eight-row count and gave the eight-row path counts. The two fixed-height calculations here reproduce those results. The all-heights Lean proof is presented for review without a claim of priority.
+
 [Read the draft](Hardin-draft.pdf) · [Review checklist](REVIEW.md) · [Axiom report](axioms.txt)
 
 ## Reproduce the checks
@@ -134,4 +136,4 @@ These give both of Colin Barker’s listed conjectures for each row. The proof s
 - R. H. Hardin defined [A250853](https://oeis.org/A250853) in 2014 and supplied the empirical formula. The formula is his.
 - VestigeClub’s [statement submission](https://github.com/lefttosolve2/open-math-agents/pull/40444) already describes the bottom-row monotonicity and weak-composition transfer. See also [PR 45380](https://github.com/lefttosolve2/open-math-agents/pull/45380) and [PR 45418](https://github.com/lefttosolve2/open-math-agents/pull/45418). Credit for the fixed-row computations and transfer idea belongs to earlier work.
 - The [related general result for difference–sum arrays](https://github.com/lefttosolve2/open-math-agents/issues/287650) explicitly excludes the minimum rule. The present argument uses the rise-dependent compressed path bound to obtain the sharp degree for arbitrary alphabets and the full two-parameter identity.
-- The proof and verification script were developed with OpenAI Codex. Lean checks the four-symbol result. The general alphabet argument is on paper. There has been no independent peer review. Independent priority review is still needed before publication.
+- Jett Appel directed the project. OpenAI Codex generated the proofs, scripts and draft. Lean checks the four-symbol result. The general alphabet argument is on paper. There has been no independent peer review. Independent priority review is still needed before publication.
