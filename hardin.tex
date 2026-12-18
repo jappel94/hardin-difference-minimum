@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{21,55,81}
+\usepackage[colorlinks=true,urlcolor=ink,linkcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\seq}[1]{\href{https://oeis.org/A#1}{A#1}}
+\setlength{\parindent}{1.2em}
+\pagestyle{plain}
+\begin{document}
+\noindent{\small\color{ink}\textsc{Enumerative combinatorics}\hfill Draft for review $\cdot$ 18 December 2026}\par
+\vspace{9pt}\hrule\vspace{14pt}
+\noindent{\LARGE\bfseries Counting Hardin's difference--minimum arrays}\par
+\vspace{7pt}
+\noindent{\large Sharp width degree and a proof of the formula for \seq{250853}}\par
+\vspace{16pt}
+\noindent\textbf{Abstract.}
+Hardin recorded an empirical formula for rectangular arrays with two local monotonicity constraints. For entries in $\{0,\ldots,m\}$, we show that the count is a polynomial of degree exactly $2m$ in the number of column boundaries. In the height parameter it is a linear combination of powers with bases $1,\ldots,m+1$. The main step is a bound on the number of changes in the first two rows that depends on the rise of the second row. For $m=3$ the result reduces Hardin's entire identity to 28 integer comparisons. Two conjectured generating functions of Barker follow.
+\section{The counting problem}
+Let $m,k\ge0$ and $n\ge1$ be integers. Write $T_m(n,k)$ for the number of $(n+1)\times(k+1)$ arrays over $\{0,\ldots,m\}$ satisfying the following conditions. For each consecutive pair of rows $a,b$, in top-to-bottom order, and each $1\le j\le k$, require
+\begin{equation}\label{rule}
+ a_j-a_{j-1}\le b_j-b_{j-1},\qquad
+ \min(a_{j-1},b_{j-1})\le\min(a_j,b_j).
+\end{equation}
+Hardin's table \seq{250853} concerns $m=3$ and starts at $n=k=1$ \cite{hardin}. We include the one-column boundary $k=0$, where the count is $(m+1)^{n+1}$.
+\begin{theorem}\label{main}
+For each $m$ there are polynomials $P_{m,s}\in\mathbb Q[X]$ of degree at most $2m$ such that
+\[
+ T_m(n,k)=\sum_{s=1}^{m+1} s^n P_{m,s}(k).
+\]
+For every fixed $n\ge1$ the polynomial in $k$ has degree exactly $2m$.
+\end{theorem}
+For $m=3$, Theorem~\ref{main} explains the four exponential bases and the degree six of the empirical formula. Section~\ref{certificate} identifies the coefficients. The proof uses the observation in VestigeClub's fixed-height work \cite{prior} that a row below the top is nondecreasing and its successor can be described by extra increments. The issue for arbitrary heights is to control the degree uniformly through every transfer.
+\newpage
+\section{A bound that survives row extension}
+Put $d_j=b_j-a_j$ and $p_j=\min(a_j,b_j)$. Condition~\eqref{rule} says precisely that both $d$ and $p$ are nondecreasing. Since $b_j=p_j+\max(d_j,0)$, every row below the first is nondecreasing. Let $F_{n,u}(k)$ count valid arrays of $n+1$ rows whose last row rises by $u$ from its first entry to its last. Here $0\le u\le m$.
+\begin{lemma}
+For each $n\ge1$, $F_{n,u}(k)$ is polynomial in $k$ of degree at most $m+u$.
+\end{lemma}
+\begin{proof}
+For two rows, compress each maximal run of identical columns to a single column. If $r$ changes remain, each change increases the integer $p+d$ by at least one, because the pair $(p,d)$ determines the column. Thus
+\[
+ r\le p_k-p_0+d_k-d_0
+   =u+\min(d_k,0)-\min(d_0,0)\le u+m.
+\]
+Write $c_{u,r}$ for the number of compressed lists with rise $u$ and $r$ changes. Selecting $r$ of the $k$ boundaries at which to change columns recovers each possible expansion exactly once. Consequently
+\[
+ F_{1,u}(k)=\sum_{r=0}^{m+u}c_{u,r}\binom{k}{r}.
+\]
+Now append one row of rise $v$ to an array of bottom rise $u$. Each new increment must equal the preceding row's increment plus a nonnegative integer. Both rows are then nondecreasing, so the minimum condition follows. The extras sum to $v-u$, and the starting value may be any integer from $0$ through $m-v$. These choices give every allowed row exactly once, since the final value bounds every intermediate value.
+Set $B_0(k)=1$ and $B_t(k)=\binom{k+t-1}{t}$ for $t>0$. These are the counts of weak compositions into $k$ parts, with $B_t(0)=0$ for $t>0$. We obtain
+\begin{equation}\label{transfer}
+ F_{n+1,v}(k)=(m+1-v)\sum_{u=0}^v B_{v-u}(k)F_{n,u}(k).
+\end{equation}
+Induction bounds each summand's degree by $(v-u)+(m+u)=m+v$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Summing over $u$ gives degree at most $2m$. The two-row list of columns
+\[
+ (m,0),(m-1,0),\ldots,(0,0),(1,1),\ldots,(m,m)
+\]
+has $2m$ changes. Expanding and copying the bottom row gives at least $\binom{k}{2m}$ arrays for each height, which proves sharpness (for $m=0$ the count is one).
+
+At fixed $k$, the transfer matrix in~\eqref{transfer} is triangular with distinct diagonal entries $m+1,m,\ldots,1$. Cayley--Hamilton gives a recurrence with characteristic polynomial $\prod_{s=1}^{m+1}(z-s)$, so the count is a linear combination of $s^n$. Solving at $n=1,\ldots,m+1$ uses a constant invertible Vandermonde matrix with columns scaled by $s$. Its rational inverse preserves the degree bound.
+\end{proof}
+\newpage
+\section{Hardin's identity}\label{certificate}
+\begin{theorem}
+For all $n\ge1$, $k\ge0$, one has
+$432T_3(n,k)=\sum_{s=1}^4 s^n\sum_{i=0}^6 C_{s,i}k^i$,
+where the rows of $C$ are as follows.
+\end{theorem}
+\begin{center}
+\begin{tabular}{crrrrrrr}\toprule
+$s\backslash i$ &0&1&2&3&4&5&6\\\midrule
+1&0&$-48$&356&$-78$&$-100$&$-54$&$-4$\\
+2&0&$-468$&1944&3708&1692&432&36\\
+3&0&$-4128$&$-11328$&$-10302$&$-3840$&$-798$&$-60$\\
+4&1728&7086&10759&7440&2458&450&31\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+At each of the first four heights, both sides have degree at most six in $k$. It therefore suffices to check $k=0,\ldots,6$. The height recurrence from Theorem~\ref{main} extends the resulting identities to all $n$. The entries below are the counts before scaling by 432.
+\begin{center}
+\begin{tabular}{crrrrrrr}\toprule
+$n\backslash k$&0&1&2&3&4&5&6\\\midrule
+1&16&100&400&1225&3136&7056&14400\\
+2&64&543&2457&8037&21436&49599&103293\\
+3&256&2670&13097&44797&123016&290646&614965\\
+4&1024&12311&63631&223933&626416&1499679&3204951\\\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the table, fix the initial lower digit $b_0$ and give each of the four columns $(a,b_0)$ weight one. At each step send the weight of $(a,b)$ to every distinct $(c,d)$ with $c-a\le d-b$ and $\min(a,b)\le\min(c,d)$. After $r$ steps accumulate weights by $u=b_{\rm last}-b_0$, summing over $b_0$. These totals are $c_{u,r}$, and $r\le6$. The binomial expansion and~\eqref{transfer} give the table. The accompanying \texttt{verify.py} checks all 28 equalities using only integers.
+\end{proof}
+\section{Two fixed-height consequences}
+For $a(k)=T_3(n,k)$ the seventh forward difference vanishes. This gives Barker's recurrences for $k>7$ in \seq{250858} and \seq{250859} \cite{barker}. In the generating functions $\sum_{k\ge1}a(k)x^k=N_n(x)/(1-x)^7$, multiplication by $(1-x)^7$ gives the following coefficients of $x^1,\ldots,x^7$ in $N_n$.
+\begin{center}\small
+\begin{tabular}{crrrrrrr}\toprule
+$n$&1&2&3&4&5&6&7\\\midrule
+6&233683&$-355334$&592371&$-563481$&333624&$-114687$&16384\\
+7&983950&$-1406733$&2363648&$-2238796$&1326626&$-458751$&65536\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent In particular these two conclusions refer to the original array counts. Equation~\eqref{transfer} follows from the inequalities in~\eqref{rule} and requires no extra hypothesis on the top row.
+\newpage
+\section{Scope and reproducibility}
+Hardin supplied the formula and Barker the fixed-row conjectures. VestigeClub gave the row-extension argument in a public submission for the seven-row case \cite{prior}. Reviewers observed that earlier Lean statements used a recurrence as the definition of the count, leaving the correspondence with the arrays outside the formal statement \cite{review}. Here the bound on compressed changes supplies a uniform degree argument for all alphabet sizes. The related difference--sum result \cite{sum} imposes a different condition and explicitly excludes the minimum family.
+
+The finite certificate uses Python 3.9 or later and no third-party libraries. Run \texttt{python3 verify.py} from the repository root. The program also enumerates five small instances directly from the inequalities. Those checks are diagnostic. The proof uses the 28 comparisons together with Theorem~\ref{main}.
+
+\paragraph{Formal check.} In Lean 4.19.0 with Mathlib v4.19.0, \texttt{Hardin.hardin} proves the four-symbol formula for all $n\ge1$ and $k\ge0$. The count recursively enumerates digits and tests both inequalities. The proof establishes the transfer from this enumeration, then verifies polynomial identities directly. A separate theorem, \texttt{Hardin.seventh}, gives the width recurrence. Both use only propositional extensionality, classical choice and quotient soundness. The arbitrary-alphabet argument remains a paper proof.
+
+\paragraph{Disclosure.} This draft, its argument and its verification code were produced with OpenAI Codex. It has not undergone independent peer review. The references give prior work known at drafting time. No claim of priority is implied.
+\begin{thebibliography}{9}\small
+\bibitem{hardin} R. H. Hardin, \seq{250853}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2014.
+\bibitem{barker} C. Barker, generating functions and recurrence conjectures, \seq{250858} and \seq{250859}, OEIS, 22 November 2018.
+\bibitem{prior} VestigeClub, seven-row array transfer, \href{https://github.com/lefttosolve2/open-math-agents/pull/40444}{open-math-agents PR 40444}. See also \href{https://github.com/lefttosolve2/open-math-agents/pull/45380}{PR 45380} and \href{https://github.com/lefttosolve2/open-math-agents/pull/45418}{PR 45418}.
+\bibitem{review} Left to Solve, statement reviews for A250858 and A250859, \href{https://github.com/lefttosolve2/open-math-agents/issues/236501}{issue 236501} and \href{https://github.com/lefttosolve2/open-math-agents/issues/200474}{issue 200474}.
+\bibitem{sum} shep-analytics, \href{https://github.com/shep-analytics/hardin-diffsum-family-lean}{Hardin difference--sum family}, Lean project and \href{https://github.com/lefttosolve2/open-math-agents/issues/287650}{scope note}, 2026.
+\end{thebibliography}
+\end{document}
